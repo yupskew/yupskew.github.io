@@ -35,14 +35,15 @@ export default function Footer() {
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 py-8 sm:flex-row sm:justify-between">
         <p className="text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} skew.
+          &copy; {new Date().getFullYear()} skew &mdash; built with Next.js and a
+          questionable amount of coffee.
         </p>
         <div className="flex gap-4">
           <a
             href="https://github.com/yupskew"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-all duration-200 hover:text-accent hover:scale-110"
             aria-label="GitHub"
           >
             <GithubIcon className="h-4 w-4" />
@@ -51,7 +52,7 @@ export default function Footer() {
             href="https://discord.gg/QdknQu2wvU"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-all duration-200 hover:text-accent hover:scale-110"
             aria-label="Discord"
           >
             <DiscordIcon className="h-4 w-4" />
@@ -60,7 +61,7 @@ export default function Footer() {
             href="https://www.youtube.com/@yupskew"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-all duration-200 hover:text-accent hover:scale-110"
             aria-label="YouTube"
           >
             <YoutubeIcon className="h-4 w-4" />
@@ -69,7 +70,7 @@ export default function Footer() {
             href="https://instagram.com/yeppskew"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-all duration-200 hover:text-accent hover:scale-110"
             aria-label="Instagram"
           >
             <InstagramIcon className="h-4 w-4" />

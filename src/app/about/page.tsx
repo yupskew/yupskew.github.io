@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
@@ -18,7 +17,7 @@ const experience = [
     company: "Freelance & Personal Projects",
     period: "2023 - Present",
     description:
-      "Building web apps, Minecraft plugins, and community tools. Shipping fast and learning in public.",
+      "Building web apps, Minecraft plugins, and community tools. I like working on stuff that actually gets used, not just demo projects that sit in a repo forever.",
     tags: ["Next.js", "Java", "Node.js", "Python"],
   },
   {
@@ -26,7 +25,7 @@ const experience = [
     company: "Minecraft Community",
     period: "2022 - 2023",
     description:
-      "Developed server plugins and tools for Minecraft communities. Built LiquidShopGUI and other server utilities.",
+      "Built server plugins because I was tired of bad ones. LiquidShopGUI started as a \"I can do better than this\" project and turned into something people actually use.",
     tags: ["Java", "Spigot", "Bukkit"],
   },
   {
@@ -34,7 +33,7 @@ const experience = [
     company: "Self-Taught",
     period: "2022 - Present",
     description:
-      "Started my coding journey. Built projects, ran a Discord community, and created content on YouTube.",
+      "The beginning. Started coding, broke a lot of things, fixed some of them, and somehow ended up here. Also started a Discord community and YouTube channel along the way.",
     tags: ["Shell", "Git", "Linux"],
   },
 ];
@@ -50,14 +49,14 @@ export default function AboutPage() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
             About
           </span>
           <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
-            A bit about me<span className="text-muted-foreground">.</span>
+            The person behind the screen<span className="text-accent">.</span>
           </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-            Developer, creator, and community builder. Always building, always learning.
+          <p className="mt-4 text-lg text-muted-foreground">
+            Developer, creator, and full-time nerd. Here&apos;s the short version.
           </p>
         </motion.div>
       </section>
@@ -77,22 +76,22 @@ export default function AboutPage() {
           >
             <div className="sticky top-24">
               <h2 className="text-xl font-bold text-foreground">skew</h2>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-accent">
                 Developer & Creator
               </p>
               <Separator className="my-6" />
               <div className="space-y-3 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4" />
+                  <MapPin className="h-4 w-4 text-accent" />
                   Maharashtra, India
                 </div>
                 <div className="flex items-center gap-2">
-                  <Briefcase className="h-4 w-4" />
+                  <Briefcase className="h-4 w-4 text-accent" />
                   Open to opportunities
                 </div>
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  3+ years experience
+                  <Calendar className="h-4 w-4 text-accent" />
+                  3+ years of building things
                 </div>
               </div>
             </div>
@@ -107,19 +106,28 @@ export default function AboutPage() {
             className="lg:col-span-2 space-y-8"
           >
             <p className="text-muted-foreground leading-relaxed">
-              I&apos;m skew &mdash; a developer who loves building things for the web.
-              I run a growing Discord community, create content on YouTube, and
-              share my journey as a developer openly.
+              I&apos;m skew &mdash; I build things for the web and I genuinely enjoy
+              it. Not the &ldquo;I love grinding 16 hours a day&rdquo; kind of enjoy,
+              more like the &ldquo;I&apos;ll lose track of time because I&apos;m in the
+              zone&rdquo; kind.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              My approach centers on shipping fast, learning in public, and
-              building communities around the things I create. I believe in
-              sharing knowledge and helping others level up.
+              Most of what I do starts with a problem I personally have. Need a
+              Minecraft shop plugin? Built one. Want a Discord bot for my
+              community? Made one. Terminal setup that doesn&apos;t suck? Hours of
+              dotfiles tinkering later, here we are.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Outside of code, you&apos;ll find me creating videos, engaging with
-              my community, and exploring whatever new tech catches my eye.
+              I run a Discord community that&apos;s grown into something I never
+              really expected. Making YouTube videos is my way of sharing what I
+              learn &mdash; partly because I wish someone had explained this stuff to
+              me when I was starting out.
             </p>
+            <div className="rounded-lg border border-accent/20 bg-accent/5 p-4 text-sm text-muted-foreground">
+              <span className="font-medium text-accent">Fun fact:</span> I&apos;ve
+              rewritten this portfolio about 4 times now. This version is my
+              favorite. Probably.
+            </div>
           </motion.div>
         </div>
       </section>
@@ -134,11 +142,11 @@ export default function AboutPage() {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
             Skills
           </span>
           <h2 className="text-3xl font-bold tracking-tighter text-foreground">
-            Technologies I work with<span className="text-muted-foreground">.</span>
+            The things I reach for<span className="text-accent">.</span>
           </h2>
         </motion.div>
 
@@ -176,11 +184,11 @@ export default function AboutPage() {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
             Experience
           </span>
           <h2 className="text-3xl font-bold tracking-tighter text-foreground">
-            Where I&apos;ve worked<span className="text-muted-foreground">.</span>
+            Where I&apos;ve been<span className="text-accent">.</span>
           </h2>
         </motion.div>
 
@@ -198,8 +206,8 @@ export default function AboutPage() {
               className="relative flex gap-4 sm:gap-6"
             >
               {/* Timeline dot */}
-              <div className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-background sm:h-12 sm:w-12">
-                <span className="text-xs font-bold text-muted-foreground">
+              <div className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-background sm:h-12 sm:w-12">
+                <span className="text-xs font-bold text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -214,7 +222,7 @@ export default function AboutPage() {
                     {job.period}
                   </span>
                 </div>
-                <p className="text-sm font-medium text-muted-foreground">
+                <p className="text-sm font-medium text-accent">
                   {job.company}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -224,7 +232,7 @@ export default function AboutPage() {
                   {job.tags?.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                      className="rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent"
                     >
                       {tag}
                     </span>

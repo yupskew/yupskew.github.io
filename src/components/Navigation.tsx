@@ -42,7 +42,7 @@ function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-all duration-200 hover:bg-accent/10 hover:text-accent hover:border-accent/30"
       aria-label="Toggle theme"
     >
       {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -59,9 +59,9 @@ export default function Navigation() {
       <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         <Link
           href="/"
-          className="text-lg font-bold tracking-tighter transition-colors hover:text-muted-foreground"
+          className="text-lg font-bold tracking-tighter transition-colors duration-200 hover:text-accent"
         >
-          skew<span className="text-muted-foreground">.</span>
+          skew<span className="text-accent">.</span>
         </Link>
 
         {/* Desktop */}
@@ -71,9 +71,9 @@ export default function Navigation() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`inline-flex items-center justify-center rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-secondary ${
+                  className={`inline-flex items-center justify-center rounded-md px-3.5 py-1.5 text-sm font-medium transition-all duration-200 hover:bg-accent/10 hover:text-accent ${
                     pathname === link.href
-                      ? "text-foreground font-semibold"
+                      ? "text-accent font-semibold"
                       : "text-muted-foreground"
                   }`}
                 >
@@ -91,7 +91,7 @@ export default function Navigation() {
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
+            <SheetTrigger className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-accent">
               <Menu className="h-4 w-4" />
               <span className="sr-only">Open menu</span>
             </SheetTrigger>
@@ -99,7 +99,7 @@ export default function Navigation() {
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex h-full flex-col p-6">
                 <div className="mb-8 text-lg font-bold tracking-tighter">
-                  skew<span className="text-muted-foreground">.</span>
+                  skew<span className="text-accent">.</span>
                 </div>
                 <nav className="flex flex-col gap-0.5">
                   {links.map((link) => (
@@ -109,7 +109,7 @@ export default function Navigation() {
                       onClick={() => setOpen(false)}
                       className={`inline-flex items-center rounded-md px-4 py-2.5 text-sm font-medium transition-colors hover:bg-secondary ${
                         pathname === link.href
-                          ? "bg-secondary text-foreground font-semibold"
+                          ? "bg-secondary text-accent font-semibold"
                           : "text-muted-foreground"
                       }`}
                     >

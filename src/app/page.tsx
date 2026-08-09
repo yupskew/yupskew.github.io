@@ -16,33 +16,34 @@ const fadeUp = {
 };
 
 const stats = [
-  { value: "3+", label: "Years Experience" },
-  { value: "40+", label: "Projects Built" },
-  { value: "20+", label: "Happy Clients" },
+  { value: "3+", label: "Years of figuring things out" },
+  { value: "12+", label: "Projects shipped" },
+  { value: "20+", label: "People who didn't regret hiring me" },
 ];
 
 const featuredWork = [
   {
     title: "LiquidShopGUI",
-    description: "A Minecraft plugin providing a shop GUI for server economies.",
+    description: "A Minecraft plugin I built because existing shop plugins were annoying. Gives servers a clean GUI for trading.",
     tags: ["Java", "Spigot", "Minecraft"],
     href: "https://github.com/hehegriseo/LiquidShopGUI",
   },
   {
     title: "dotfiles",
-    description: "Personal configuration files and setup scripts.",
+    description: "My terminal setup and configs. Spent way too long on these, honestly.",
     tags: ["Shell", "Config", "Workflow"],
     href: "https://github.com/hehegriseo/dotfiles",
   },
   {
     title: "stayinalive",
-    description: "A curiosity project exploring concepts and experiments.",
+    description: "A playground for random ideas and experiments. Some of it works, some of it is... experimental.",
     tags: ["Misc"],
     href: "https://github.com/yupskew/stayinalive",
   },
 ];
 
 export default function Home() {
+  console.log("home rendered")
   return (
     <div>
       {/* Hero */}
@@ -53,8 +54,8 @@ export default function Home() {
           className="flex flex-col items-center"
         >
           <motion.div custom={0} variants={fadeUp} className="mb-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-xs text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-foreground animate-pulse" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
               Available for work
             </span>
           </motion.div>
@@ -65,7 +66,7 @@ export default function Home() {
             className="mb-6 max-w-3xl text-5xl font-bold tracking-tighter text-foreground sm:text-7xl lg:text-8xl"
           >
             Hey, I&apos;m{" "}
-            <span className="underline decoration-muted-foreground/30 underline-offset-8">skew</span>
+            <span className="underline decoration-accent/40 underline-offset-8">skew</span>
             <span className="text-muted-foreground">.</span>
           </motion.h1>
 
@@ -74,8 +75,8 @@ export default function Home() {
             variants={fadeUp}
             className="mb-10 max-w-lg text-base text-muted-foreground sm:text-lg"
           >
-            Developer & creator building things for the web. Running a growing
-            community and sharing what I learn along the way.
+            I build things for the web, run a Discord community that grew bigger
+            than I expected, and document the whole journey on YouTube.
           </motion.p>
 
           <motion.div
@@ -83,15 +84,15 @@ export default function Home() {
             variants={fadeUp}
             className="flex flex-col gap-3 sm:flex-row"
           >
-            <Button size="lg" className="bg-foreground text-background hover:bg-foreground/90">
+            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/80 hover:shadow-lg hover:shadow-accent/20 transition-all duration-200">
               <Link href="/projects" className="flex items-center gap-1">
-                View Work
+                See what I&apos;ve built
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button size="lg" variant="outline">
               <Link href="/contact" className="flex items-center">
-                Get in Touch
+                Say hello
               </Link>
             </Button>
           </motion.div>
@@ -140,11 +141,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
                 About
               </span>
               <h2 className="text-3xl font-bold tracking-tighter text-foreground sm:text-4xl">
-                Developer, creator, community builder.
+                Developer, creator, community nerd.
               </h2>
             </motion.div>
             <motion.div
@@ -155,20 +156,21 @@ export default function Home() {
               className="flex flex-col gap-4"
             >
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m skew &mdash; a developer who loves building things that live on
-                the internet. From full-stack apps to community-driven projects,
-                I&apos;m always shipping.
+                I&apos;m skew &mdash; I like building things that live on the internet.
+                Full-stack apps, Minecraft plugins, community tools... if it
+                involves code, I&apos;m probably tinkering with it.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                When I&apos;m not coding, you&apos;ll find me running my Discord
-                community, creating content on YouTube, or exploring new tech.
+                When I&apos;m not at my desk, I&apos;m usually hanging out in
+                my Discord community, making YouTube videos, or falling down a
+                rabbit hole of new tech.
               </p>
               <div className="mt-2">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-accent group/link"
                 >
-                  Learn more
+                  More about me
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -187,16 +189,16 @@ export default function Home() {
             className="mb-16 flex items-end justify-between"
           >
             <div>
-              <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
                 Featured
               </span>
               <h2 className="text-3xl font-bold tracking-tighter text-foreground">
-                Selected Work
+                Things I&apos;ve shipped
               </h2>
             </div>
             <Link
               href="/projects"
-              className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-flex items-center gap-1"
+              className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-accent sm:inline-flex items-center gap-1 group/link"
             >
               All projects
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -212,16 +214,16 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block"
-                >
-                  <Card className="p-6 transition-colors hover:bg-secondary/50 sm:p-8">
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                  >
+                    <Card className="p-6 transition-all duration-200 hover:bg-secondary/50 hover:shadow-md hover:shadow-accent/5 sm:p-8">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-foreground group-hover:underline">
+                        <h3 className="text-lg font-semibold text-foreground group-hover:text-accent">
                           {project.title}
                         </h3>
                         <p className="mt-1 text-sm text-muted-foreground">
@@ -231,14 +233,14 @@ export default function Home() {
                           {project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-md bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                              className="rounded-md bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" />
                     </div>
                   </Card>
                 </a>
@@ -249,7 +251,7 @@ export default function Home() {
           <div className="mt-8 text-center sm:hidden">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
             >
               All projects
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -268,14 +270,14 @@ export default function Home() {
             className="text-center"
           >
             <h2 className="text-3xl font-bold tracking-tighter text-foreground sm:text-4xl">
-              Let&apos;s build something together<span className="text-muted-foreground">.</span>
+              Got an idea? Let&apos;s make it happen<span className="text-accent">.</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Open to new opportunities and interesting projects.
+              I&apos;m always down to chat about projects, collabs, or just cool tech.
             </p>
-            <Button size="lg" className="mt-8 bg-foreground text-background hover:bg-foreground/90">
+            <Button size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/80 hover:shadow-lg hover:shadow-accent/20 transition-all duration-200">
               <Link href="/contact" className="flex items-center gap-1">
-                Start a Conversation
+                Let&apos;s talk
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -285,3 +287,5 @@ export default function Home() {
     </div>
   );
 }
+
+// TODO: the stats numbers need updating eventually lol

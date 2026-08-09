@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { useState } from "react";
 
 const contactInfo = [
   {
@@ -18,14 +19,14 @@ const contactInfo = [
   },
   {
     icon: MapPin,
-    label: "Community",
+    label: "Discord",
     value: "discord.gg/QdknQu2wvU",
     href: "https://discord.gg/QdknQu2wvU",
   },
   {
     icon: Clock,
     label: "Availability",
-    value: "Open to opportunities",
+    value: "Open to new things",
     href: null,
   },
 ];
@@ -70,6 +71,14 @@ const socials = [
 ];
 
 export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 3000);
+  };
+
   return (
     <div>
       {/* Header */}
@@ -80,15 +89,15 @@ export default function ContactPage() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
             Contact
           </span>
           <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
-            Let&apos;s connect<span className="text-muted-foreground">.</span>
+            Let&apos;s talk<span className="text-accent">.</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Have a project in mind or just want to say hello? I&apos;d love to
-            hear from you.
+            Got a project idea, a question, or just want to say hi? I&apos;m all
+            ears.
           </p>
         </motion.div>
       </section>
@@ -107,13 +116,13 @@ export default function ContactPage() {
             className="lg:col-span-2"
           >
             <h2 className="mb-6 text-lg font-semibold text-foreground">
-              Get in touch
+              How to reach me
             </h2>
             <div className="space-y-5">
               {contactInfo.map((item) => (
                 <div key={item.label} className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary">
-                    <item.icon className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10">
+                    <item.icon className="h-4 w-4 text-accent" />
                   </div>
                   <div>
                     <p className="text-sm font-medium text-foreground">
@@ -124,7 +133,7 @@ export default function ContactPage() {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        className="text-sm text-muted-foreground transition-colors hover:text-accent"
                       >
                         {item.value}
                       </a>
@@ -141,7 +150,7 @@ export default function ContactPage() {
             <Separator className="my-8" />
 
             <h3 className="mb-3 text-sm font-medium text-foreground">
-              Find me online
+              Find me elsewhere
             </h3>
             <div className="flex gap-3">
               {socials.map((social) => (
@@ -150,7 +159,7 @@ export default function ContactPage() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:border-foreground hover:text-foreground"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all duration-200 hover:border-accent hover:text-accent hover:scale-110 hover:shadow-md hover:shadow-accent/10"
                   aria-label={social.label}
                 >
                   <social.icon className="h-4 w-4" />
@@ -169,16 +178,21 @@ export default function ContactPage() {
           >
             <Card className="p-6 sm:p-8">
               <h2 className="mb-6 text-lg font-semibold text-foreground">
-                Send a message
+                Drop me a line
               </h2>
-              <form className="space-y-5" action="#" method="POST">
+              {submitted && (
+                <div className="mb-4 rounded-lg border border-accent/20 bg-accent/10 p-3 text-sm text-accent">
+                  Thanks! I&apos;ll get back to you soon.
+                </div>
+              )}
+              <form className="space-y-5" onSubmit={handleSubmit}>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="name">Name</Label>
                     <Input
                       id="name"
                       name="name"
-                      placeholder="Your name"
+                      placeholder="What should I call you?"
                       required
                     />
                   </div>
@@ -198,7 +212,7 @@ export default function ContactPage() {
                   <Input
                     id="subject"
                     name="subject"
-                    placeholder="What's this about?"
+                    placeholder="What's on your mind?"
                     required
                   />
                 </div>
@@ -208,13 +222,13 @@ export default function ContactPage() {
                     id="message"
                     name="message"
                     rows={5}
-                    placeholder="Your message..."
+                    placeholder="Tell me what you're thinking..."
                     required
                     className="resize-none"
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full">
-                  Send Message
+                <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/80 hover:shadow-lg hover:shadow-accent/20 transition-all duration-200">
+                  Send it
                 </Button>
               </form>
             </Card>

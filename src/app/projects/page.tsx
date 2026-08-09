@@ -17,21 +17,21 @@ const projects = [
   {
     title: "LiquidShopGUI",
     description:
-      "A Minecraft plugin providing a shop GUI for server economies and item trading.",
+      "A Minecraft plugin I built because existing shop plugins were annoying. Gives servers a clean GUI for trading items and managing economies.",
     tags: ["Java", "Spigot", "Minecraft"],
     href: "https://github.com/hehegriseo/LiquidShopGUI",
   },
   {
     title: "dotfiles",
     description:
-      "Personal configuration files and setup scripts for my development environment.",
+      "My terminal setup and configs. Spent way too long on these, honestly. But hey, a nice terminal makes coding more fun.",
     tags: ["Shell", "Config", "Workflow"],
     href: "https://github.com/hehegriseo/dotfiles",
   },
   {
     title: "stayinalive",
     description:
-      "A curiosity project exploring concepts and experiments.",
+      "A playground for random ideas and experiments. Some of it works, some of it is... experimental. That's the fun of it.",
     tags: ["Misc"],
     href: "https://github.com/yupskew/stayinalive",
   },
@@ -47,14 +47,15 @@ export default function ProjectsPage() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <span className="mb-4 block text-xs font-medium uppercase tracking-widest text-accent">
             Work
           </span>
           <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
-            Selected projects<span className="text-muted-foreground">.</span>
+            Things I&apos;ve built<span className="text-accent">.</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            A collection of projects I&apos;ve built. Each one taught me something new.
+            A few projects I&apos;m proud of. Each one taught me something
+            new &mdash; usually the hard way.
           </p>
         </motion.div>
       </section>
@@ -76,12 +77,12 @@ export default function ProjectsPage() {
                   rel="noopener noreferrer"
                   className="group block h-full"
                 >
-                  <Card className="flex h-full flex-col p-6 transition-colors hover:bg-secondary/50">
+                  <Card className="flex h-full flex-col p-6 transition-all duration-200 hover:bg-secondary/50 hover:shadow-md hover:shadow-accent/5">
                     <div className="flex items-start justify-between">
-                      <h3 className="text-lg font-semibold text-foreground group-hover:underline">
+                      <h3 className="text-lg font-semibold text-foreground group-hover:text-accent">
                         {project.title}
                       </h3>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" />
                     </div>
                     <p className="mt-2 flex-1 text-sm text-muted-foreground leading-relaxed">
                       {project.description}
@@ -110,19 +111,19 @@ export default function ProjectsPage() {
             className="text-center"
           >
             <h2 className="text-2xl font-bold tracking-tighter text-foreground">
-              More on GitHub
+              There&apos;s more where that came from
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Open source contributions, experiments, and more.
+              Open source stuff, random experiments, and the occasional broken commit.
             </p>
-              <a
-                href="https://github.com/yupskew"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-semibold text-foreground transition-all hover:bg-secondary"
-              >
+            <a
+              href="https://github.com/yupskew"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-6 py-3 text-sm font-semibold text-accent transition-all duration-200 hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
+            >
               <GithubIcon className="h-4 w-4" />
-              View GitHub Profile
+              Check out my GitHub
             </a>
           </motion.div>
         </div>
